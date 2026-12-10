@@ -3,7 +3,7 @@ title: 'Code with Claude · London:把 Claude Code 从「工具」变成「队�
 description: 'Anthropic「Code with Claude」London 站一整天工作坊的内容纪要:提示词评测、Managed Agents、记忆与做梦、Routines、HTML 验证与 Claude Code 最佳实践。'
 pubDate: 'Jul 15 2026'
 heroImage: '../../assets/hero-cwc-london.jpg'
-tags: ['claude-code', 'AI', 'agent', '笔记']
+tags: ['claude-code', 'ai', 'agent', '笔记']
 ---
 
 Anthropic 一整天现场工作坊的完整纪要——七场演讲,一条主线:**模型越强,agent 跑得越久,人的工作方式就得跟着变。**
