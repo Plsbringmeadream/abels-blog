@@ -1,6 +1,6 @@
 ---
 title: '这个博客是怎么来的'
-description: '记录这个个人博客的诞生过程：从零开始，用 Astro 搞建，部署到 Vercel。'
+description: '记录这个个人博客的诞生过程：从零开始，用 Astro 搭建，部署到 Vercel。'
 pubDate: 'Apr 07 2026'
 heroImage: '../../assets/hero-first-post.gif'
 tags: ['astro', '博客', 'vercel']
@@ -16,7 +16,7 @@ In early April 2026, I decided to build my own personal blog. The reason was sim
 
 ## 项目架构 / Project Architecture
 
-整个项目基于以下技术栈搞建：
+整个项目基于以下技术栈搭建：
 
 The project is built on the following stack:
 
