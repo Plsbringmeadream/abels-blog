@@ -525,7 +525,7 @@ const techStack = ['Astro', 'Vercel', 'GSAP', 'Three.js', 'Python', 'Playwright'
   /* ═══════════ BLOG POSTS ═══════════ */
   .blog-section {
     min-height: 60vh;
-    padding: calc(var(--nav-h) + 72px) clamp(72px, 7vw, 128px) 88px;
+    padding: calc(var(--nav-h) + 72px) clamp(72px, 7vw, 128px) 64px;
     border-top: 1px solid var(--line);
   }
   .blog-section__inner { max-width: 960px; margin: 0 auto; }
@@ -561,7 +561,7 @@ const techStack = ['Astro', 'Vercel', 'GSAP', 'Three.js', 'Python', 'Playwright'
   .posts3d { display: none; position: relative; min-width: 0; }
   .blog-section.has-3d .posts3d { display: block; }
   .blog-section.has-3d .blog-section__list { display: none; }
-  .posts3d__canvas { display: block; width: 100%; height: clamp(320px, 46vh, 470px); cursor: grab; touch-action: pan-y; }
+  .posts3d__canvas { display: block; width: 100%; height: clamp(300px, 44vh, 440px); cursor: grab; touch-action: pan-y; }
   .posts3d__canvas.is-dragging { cursor: grabbing; }
   .posts3d__nav {
     position: absolute; top: 42%; transform: translateY(-50%);
@@ -576,7 +576,7 @@ const techStack = ['Astro', 'Vercel', 'GSAP', 'Three.js', 'Python', 'Playwright'
   .posts3d__info { text-align: center; padding: 10px 0 4px; min-height: 74px; }
   .posts3d__info-title { display: inline-block; font-family: var(--sans-cjk); font-weight: 600; font-size: 21px; color: var(--ink); text-decoration: none; transition: color .25s, opacity .3s var(--ease), transform .3s var(--ease); }
   .posts3d__info-title:hover { color: var(--accent); }
-  .posts3d__info-meta { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); transition: opacity .3s var(--ease); }
+  .posts3d__info-meta { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); transition: opacity .3s var(--ease); white-space: nowrap; }
   .posts3d__info.is-switching .posts3d__info-title,
   .posts3d__info.is-switching .posts3d__info-meta { opacity: 0; transform: translateY(6px); }
   :global(.dark) .posts3d__nav { background: rgba(30,30,40,.7); border-color: #444; color: #aaa; }
@@ -665,8 +665,8 @@ grid-template-columns: minmax(220px, 260px) minmax(0, 960px) minmax(220px, 260px
   /* ═══════════ KEYBOARD LAB ═══════════ */
   .keyboard-lab {
     position: relative;
-    min-height: 92vh;
-    padding: calc(var(--nav-h) + 58px) var(--pad-x) 96px calc(var(--rail-x) + 56px);
+    min-height: auto;
+    padding: calc(var(--nav-h) + 24px) var(--pad-x) 96px calc(var(--rail-x) + 56px);
     overflow: hidden;
     border-top: 1px solid var(--line);
   }
