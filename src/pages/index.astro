@@ -558,10 +558,10 @@ const techStack = ['Astro', 'Vercel', 'GSAP', 'Three.js', 'Python', 'Playwright'
   .blog-section__all .arr { transition: transform .25s var(--ease); }
   .blog-section__all:hover .arr { transform: translateX(5px); }
 
-  .posts3d { display: none; position: relative; }
+  .posts3d { display: none; position: relative; min-width: 0; }
   .blog-section.has-3d .posts3d { display: block; }
   .blog-section.has-3d .blog-section__list { display: none; }
-  .posts3d__canvas { display: block; width: 100%; height: clamp(360px, 52vh, 540px); cursor: grab; touch-action: pan-y; }
+  .posts3d__canvas { display: block; width: 100%; height: clamp(320px, 46vh, 470px); cursor: grab; touch-action: pan-y; }
   .posts3d__canvas.is-dragging { cursor: grabbing; }
   .posts3d__nav {
     position: absolute; top: 42%; transform: translateY(-50%);
@@ -585,7 +585,12 @@ const techStack = ['Astro', 'Vercel', 'GSAP', 'Three.js', 'Python', 'Playwright'
   .posts3d__area { display: none; }
   .blog-section.has-3d .posts3d__area {
     display: grid;
-    grid-template-columns: 300px 1fr minmax(auto, 960px) 1fr 300px;
+      /* minmax(0, …) on every track: at laptop widths the fixed 300px side
+        cards + a 960px centre used to exceed the container (300+960+300
+       plus page padding needs a ~1820px viewport), squeezing the canvas
+   and clipping the 3D cards. Tracks may now shrink to 0 instead of
+   their min-content size, so the grid always fits. */
+grid-template-columns: minmax(220px, 300px) minmax(0, 1fr) minmax(0, 960px) minmax(0, 1fr) minmax(220px, 300px);
     padding: 0 clamp(72px, 7vw, 128px);
     gap: 0;
     align-items: start;
@@ -596,7 +601,7 @@ const techStack = ['Astro', 'Vercel', 'GSAP', 'Three.js', 'Python', 'Playwright'
   .side-card--topics { grid-column: 5; }
 
   /* Side cards base */
-  .side-card { font-size: 14px; line-height: 1.7; }
+  .side-card { font-size: 14px; line-height: 1.7; min-width: 0; }
   .side-card__head {
     font-family: var(--mono); font-size: 13px;
     letter-spacing: .15em; color: var(--muted);
@@ -702,8 +707,8 @@ const techStack = ['Astro', 'Vercel', 'GSAP', 'Three.js', 'Python', 'Playwright'
   .keyboard-lab__stage {
     position: relative;
     width: 100%;
-    height: clamp(500px, 56vw, 720px);
-    margin-top: -38px;
+    height: clamp(440px, 44vw, 600px);
+    margin-top: -24px;
   }
   .keyboard-lab__desktop { position: absolute; inset: 0; }
   .keyboard-lab__mobile { display: none; }
