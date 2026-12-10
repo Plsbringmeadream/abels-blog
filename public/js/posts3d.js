@@ -35,11 +35,11 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.m
     var N = posts.length;
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(42, 2, 0.1, 60);
-    camera.position.set(0, 0, 7.4);
+    camera.position.set(0, 0, 8.0);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
     /* Bent-paper card: vertex wave = page mid-flip feel */
-    var geo = new THREE.PlaneGeometry(3.6, 1.9, 28, 6);
+    var geo = new THREE.PlaneGeometry(4.0, 2.1, 28, 6);
     var meshes = posts.map(function (post, i) {
       var mat = new THREE.ShaderMaterial({
         transparent: true,
@@ -99,7 +99,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.m
         var t = wrapT(i);
         var m = meshes[i];
         var a = Math.abs(t);
-        m.position.x = t * 2.75;
+        m.position.x = t * 2.6;
         m.position.y = Math.sin(t * 0.82) * 1.15 + Math.sin(time * 0.5 + i) * 0.05;
         m.position.z = -a * 1.7;
         m.rotation.y = Math.max(-1.05, Math.min(1.05, -t * 0.34));
@@ -172,15 +172,33 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.m
     root.addEventListener("pointerenter", function () { if (auto) { clearInterval(auto); auto = null; } });
     root.addEventListener("pointerleave", function () { if (!dragging) resetAuto(); });
 
-    /* ── sizing / loop / lifecycle ── */
+    /* ── sizing / loop / lifecycle ──
+       The renderer size + camera aspect must track the canvas element's
+          actual laid-out box. Measuring once at init is not enough: if the
+             layout is not settled yet (fonts, late CSS, view transitions) the
+                first read can be wrong and the cards render stretched/squashed
+                   with no later correction. Re-measure on every box change. */
+     var ro = null;
     function resize() {
-      var w = root.clientWidth, h = canvas.clientHeight;
+      var w = root.clientWidth;
+         var h = canvas.clientHeight;
+         if (!w || !h || w < 50 || h < 50) return false;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+         return true;
     }
     resize();
+     if (typeof ResizeObserver !== "undefined") {
+          ro = new ResizeObserver(function () { resize(); });
+          ro.observe(root);
+          ro.observe(canvas);
+     }
     window.addEventListener("resize", resize);
+     // Layout can still settle after init (webfonts, late stylesheets):
+     // re-measure once on the next frame and once more shortly after.
+     requestAnimationFrame(function () { resize(); });
+     setTimeout(resize, 600);
 
     var raf = null, onScreen = true;
     function frame(now) {
@@ -204,7 +222,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.m
     cleanup = function () {
       stop();
       if (auto) clearInterval(auto);
-      window.removeEventListener("resize", resize);
+    if (ro) { ro.disconnect(); ro = null; }
+       window.removeEventListener("resize", resize);
       renderer.dispose();
       geo.dispose();
       meshes.forEach(function (m) {
